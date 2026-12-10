@@ -1,7 +1,7 @@
 const fs=require('fs');let src=fs.readFileSync(require('path').join(__dirname,'smoke.js'),'utf8');
 const head=src.slice(0,src.indexOf('(async()=>{'));
 eval(head+`
-(async()=>{await sleep(600);
+(async()=>{await sleep(4500);
 const log=(m,ok)=>console.log((ok?'PASS ':'FAIL ')+m);
 log('obs banner + switcher visible at start',txt().includes('ILLUSTRATIVE DATA')&&txt().includes('Existing product · Observed')&&txt().includes('New product · Projected'));
 click(byText('button','＋ New'));await sleep(300);
@@ -10,7 +10,7 @@ click(byText('button','Use sample F&U'));await sleep(200);
 click(byText('button','Run analysis'));
 await sleep(6500);
 log('run complete',txt().includes('Projected complaint analysis'));
-click(byText('button','Open projected analysis'));await sleep(500);
+click(byText('button','Open projected analysis'));await sleep(3500);
 log('proj banner',txt().includes('PROJECTION ON ILLUSTRATIVE DATA')&&txt().includes('Guaranteed Income Plus')&&txt().includes('Projected'));
 log('proj theme class on',w.document.documentElement.classList.contains('proj'));
 log('proj tense: no past-tense claims on overview',txt().includes('are projected to complain')&&txt().includes('expected to drive'));
@@ -20,7 +20,7 @@ click(byText('button','Drivers'));await sleep(400);
 log('proj drivers hero',txt().includes('projected to complain')&&txt().includes('Biggest driver'));
 console.log(txt().slice(txt().indexOf('Biggest driver'),txt().indexOf('Biggest driver')+420));
 click(byText('button','Heatmap'));await sleep(200);log('proj heatmap',txt().includes('Rows')&&txt().includes('projected'));
-click($('button[title*="60+ × North"]')[0]);await sleep(250);log('proj cell detail',txt().includes('range')&&txt().includes('projected'));
+click($('button[title*="Not reached"]')[0]);await sleep(250);log('proj cell detail',txt().includes('range')&&txt().includes('projected')&&txt().includes('Levers'));
 click(byText('button','3Check the mix'));await sleep(200);log('proj step3',txt().includes('Hold constant'));
 click(byText('button','4Where to start'));await sleep(200);log('proj step4',txt().includes('Test in the cascade'));
 click(byText('button','Evidence'));await sleep(300);
