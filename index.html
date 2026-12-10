@@ -15,39 +15,39 @@ html{scroll-behavior:smooth}
 .grow{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
 button:not(:disabled):active{transform:scale(.97)}
 button.bg-blue-600:not(:disabled):hover{box-shadow:0 8px 20px -6px rgba(37,99,235,.55);transform:translateY(-1px)}
-/* projected theme: violet accents, rose hotspots */
-html.proj,html.proj body{background:#faf7ff;color:#1e1b3a}
-.proj .bg-amber-100{background-color:#ffe4e6!important}
-.proj .bg-amber-300{background-color:#fda4af!important}
-.proj .bg-amber-400{background-color:#fb7185!important}
-.proj .bg-amber-50{background-color:#fff1f2!important}
-.proj .bg-amber-50\/70{background-color:rgba(255,241,242,0.7)!important}
-.proj .bg-amber-500{background-color:#f43f5e!important}
-.proj .bg-blue-50{background-color:#f5f3ff!important}
-.proj .bg-blue-50\/40{background-color:rgba(245,243,255,0.4)!important}
-.proj .bg-blue-500{background-color:#8b5cf6!important}
-.proj .bg-blue-600{background-color:#7c3aed!important}
-.proj .bg-blue-800{background-color:#5b21b6!important}
-.proj .border-amber-100{border-color:#ffe4e6!important}
-.proj .border-amber-200{border-color:#fecdd3!important}
-.proj .border-blue-200{border-color:#ddd6fe!important}
-.proj .border-blue-300{border-color:#c4b5fd!important}
-.proj .border-blue-600{border-color:#7c3aed!important}
-.proj .hover\:bg-blue-100:hover{background-color:#ede9fe!important}
-.proj .hover\:bg-blue-50:hover{background-color:#f5f3ff!important}
-.proj .hover\:bg-blue-700:hover{background-color:#6d28d9!important}
-.proj .hover\:border-blue-500:hover{border-color:#8b5cf6!important}
-.proj .ring-amber-300{--tw-ring-color:#fda4af!important}
-.proj .ring-blue-600{--tw-ring-color:#7c3aed!important}
-.proj .text-amber-600{color:#e11d48!important}
-.proj .text-amber-700{color:#be123c!important}
-.proj .text-amber-700\/80{color:rgba(190,18,60,0.8)!important}
-.proj .text-amber-800{color:#9f1239!important}
-.proj .text-amber-900{color:#881337!important}
-.proj .text-blue-600{color:#7c3aed!important}
-.proj .text-blue-700{color:#6d28d9!important}
-.proj .text-blue-800{color:#5b21b6!important}
-.proj button.bg-blue-600:not(:disabled):hover{box-shadow:0 8px 20px -6px rgba(124,58,237,.55)}
+/* projected theme: teal accents, orange hotspots */
+html.proj,html.proj body{background:#f4f8f8}
+.proj .bg-amber-100{background-color:#ffedd5!important}
+.proj .bg-amber-300{background-color:#fdba74!important}
+.proj .bg-amber-400{background-color:#fb923c!important}
+.proj .bg-amber-50{background-color:#fff7ed!important}
+.proj .bg-amber-50\/70{background-color:rgba(255,247,237,0.7)!important}
+.proj .bg-amber-500{background-color:#f97316!important}
+.proj .bg-blue-50{background-color:#f0fdfa!important}
+.proj .bg-blue-50\/40{background-color:rgba(240,253,250,0.4)!important}
+.proj .bg-blue-500{background-color:#0d9488!important}
+.proj .bg-blue-600{background-color:#0f766e!important}
+.proj .bg-blue-800{background-color:#134e4a!important}
+.proj .border-amber-100{border-color:#ffedd5!important}
+.proj .border-amber-200{border-color:#fed7aa!important}
+.proj .border-blue-200{border-color:#99f6e4!important}
+.proj .border-blue-300{border-color:#5eead4!important}
+.proj .border-blue-600{border-color:#0f766e!important}
+.proj .hover\:bg-blue-100:hover{background-color:#ccfbf1!important}
+.proj .hover\:bg-blue-50:hover{background-color:#f0fdfa!important}
+.proj .hover\:bg-blue-700:hover{background-color:#115e59!important}
+.proj .hover\:border-blue-500:hover{border-color:#0d9488!important}
+.proj .ring-amber-300{--tw-ring-color:#fdba74!important}
+.proj .ring-blue-600{--tw-ring-color:#0f766e!important}
+.proj .text-amber-600{color:#ea580c!important}
+.proj .text-amber-700{color:#c2410c!important}
+.proj .text-amber-700\/80{color:rgba(194,65,12,0.8)!important}
+.proj .text-amber-800{color:#9a3412!important}
+.proj .text-amber-900{color:#7c2d12!important}
+.proj .text-blue-600{color:#0f766e!important}
+.proj .text-blue-700{color:#115e59!important}
+.proj .text-blue-800{color:#134e4a!important}
+.proj button.bg-blue-600:not(:disabled):hover{box-shadow:0 8px 20px -6px rgba(15,118,110,.5)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="root"></div>
@@ -183,9 +183,9 @@ return h`<div><${H} sub="Starts at 0. Switch actions on. Greyed-out items are no
 <div class="text-xs text-slate-400 mt-2">Each action cuts the events remaining at its step by its assumed %. Greyed items are covered by upstream choices. Not validated.</div>
 <details class="mt-4"><summary class="text-sm font-medium cursor-pointer mb-2">What changed vs original</summary><${Diff} s=${sel}/></details>
 <${Cd} c="mt-4 flex gap-2 items-center"><input value=${nm} onInput=${e=>setNm(e.target.value)} placeholder="Scenario name" class="border border-slate-300 rounded-md px-3 py-1.5 text-sm w-56"/><${Btn} pri on=${()=>{save(nm||"Scenario "+(ST.get().length+1),sel);setNm("")}}>Save scenario<//><${Btn} on=${()=>setSel([0,0,0])}>Reset to 0<//></${Cd}></div>`}
-const DOT={P:"bg-blue-600",C:PJ?"bg-sky-500":"bg-violet-500",U:"bg-teal-500"},pc1=x=>(x*100).toFixed(1)+"%";
+const DOT={P:"bg-blue-600",C:PJ?"bg-indigo-500":"bg-violet-500",U:PJ?"bg-slate-500":"bg-teal-500"},pc1=x=>(x*100).toFixed(1)+"%";
 const rgp=(p,n)=>{const z=1.645,d=1+z*z/n,ce=(p+z*z/(2*n))/d,hw=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return ((Math.max(0,(ce-hw)*.85))*100).toFixed(1)+"–"+((ce+hw)*1.15*100).toFixed(1)+"%"},rg=c=>rgp(c.r,Math.max(50,c.N/D.pol*S.AN));
-const heat=r=>{const d=(r-R0)/R0;return d>=0?(PJ?"rgba(244,63,94,":"rgba(245,158,11,")+Math.min(.1+d*.5,.8).toFixed(2)+")":(PJ?"rgba(139,92,246,":"rgba(59,130,246,")+Math.min(.06-d*.45,.4).toFixed(2)+")"};
+const heat=r=>{const d=(r-R0)/R0;return d>=0?(PJ?"rgba(234,88,12,":"rgba(245,158,11,")+Math.min(.1+d*.5,.8).toFixed(2)+")":(PJ?"rgba(13,148,136,":"rgba(59,130,246,")+Math.min(.06-d*.45,.4).toFixed(2)+")"};
 const Lab=({x})=>h`<span class="inline-flex items-center gap-1.5 text-sm"><span class=${"w-2 h-2 rounded-full shrink-0 "+DOT[x.f]}></span><span>${x.l}</span></span>`;
 const hyp=c=>{const l=c.A.l+"|"+(c.B?c.B.l:""),has=x=>l.indexOf(x)>=0;
 if(!c.B)return c.A.f=="P"?"Longer commitments are harder to carry, and harder to explain.":c.A.f=="C"?"Explanation depth and incentives differ by channel.":"This group may have less context or tighter budgets.";
@@ -329,7 +329,7 @@ const del=id=>{const n=saved.filter(x=>x.id!=id);setSaved(n);ST.set(n)};
 const nav=[["overview","Overview"],["drivers","Drivers"],["risk","Risk Analysis"],["actions","Actionables"],["evidence","Evidence"],["saved","Saved"]];
 const nm=sel.some(x=>x)?"Modified scenario":"Original analysis";
 return h`<div class=${"flex "+(page=="drivers"?"h-screen overflow-hidden":"min-h-screen")}><aside class="w-56 bg-white border-r border-slate-200 p-4 shrink-0"><div class="font-semibold mb-1">Complaint Predictor</div><div class="text-xs text-slate-500">HDFC Life</div><div class="mb-4 mt-2 space-y-1">${[["obs","Sanchay Par Advantage","Existing product · Observed"],["proj","Guaranteed Income Plus (draft)","New product · Projected"]].map(q=>h`<button key=${q[0]} onClick=${()=>q[0]!=(PJ?"proj":"obs")&&props.sw(q[0],"overview")} class=${"w-full text-left px-2.5 py-1.5 rounded-md border text-xs transition "+((PJ?"proj":"obs")==q[0]?"bg-blue-50 border-blue-200 text-blue-800":"border-slate-200 text-slate-600 hover:bg-slate-50")}><div class="font-medium truncate">${q[1]}</div><div class="text-[10px] opacity-70">${q[2]}</div></button>`)}</div><button onClick=${()=>setPage("new")} class=${"w-full mb-5 font-semibold text-sm py-2.5 rounded-md shadow-sm text-white "+(page=="new"?"bg-blue-800":"bg-blue-600 hover:bg-blue-700")}>＋ New Analysis</button>${nav.map(n=>h`<button onClick=${()=>setPage(n[0])} class=${"block w-full text-left text-sm px-3 py-2 rounded-md mb-1 transition-all duration-200 hover:translate-x-0.5 "+(page==n[0]?"bg-blue-50 text-blue-700 font-medium shadow-sm":"hover:bg-slate-50")}>${n[1]}</button>`)}<div class="text-xs text-slate-400 mt-6">Identify → Explain → Prevent</div></aside>
-<div class=${"flex-1 min-w-0 "+(page=="drivers"?"flex flex-col h-full":"")}><div class=${"text-xs font-semibold text-center py-1.5 tracking-wide shrink-0 "+(PJ?"bg-violet-600 text-white":"bg-amber-100 text-amber-900")}>${PJ?"PROJECTION ON ILLUSTRATIVE DATA — NOT ACTUAL HDFC LIFE FINDINGS":"ILLUSTRATIVE DATA — NOT ACTUAL HDFC LIFE FINDINGS"}</div>
+<div class=${"flex-1 min-w-0 "+(page=="drivers"?"flex flex-col h-full":"")}><div class=${"text-xs font-semibold text-center py-1.5 tracking-wide shrink-0 "+(PJ?"bg-slate-800 text-white":"bg-amber-100 text-amber-900")}>${PJ?"PROJECTION ON ILLUSTRATIVE DATA — NOT ACTUAL HDFC LIFE FINDINGS":"ILLUSTRATIVE DATA — NOT ACTUAL HDFC LIFE FINDINGS"}</div>
 <header class=${"bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between gap-3 flex-wrap"+(page=="drivers"?" hidden":"")}><div class="flex items-center gap-2 text-sm"><span class="text-slate-500">Role</span><select value=${role} onChange=${e=>setRole(e.target.value)} class="border border-slate-300 rounded-md px-2 py-1.5">${Object.keys(ROLES).map(r=>h`<option>${r}</option>`)}</select><${Ch} c=${nm=="Original analysis"?"slate":"blue"}>${nm}<//></div><div class="flex items-center gap-2 text-sm"><span class="text-slate-500">Export current</span><${Btn} on=${()=>exp("pdf",nm,sel,say)}>PDF<//><${Btn} on=${()=>exp("xlsx",nm,sel,say)}>Excel<//><${Btn} on=${()=>exp("csv",nm,sel,say)}>CSV<//></div></header>
 <main class=${page=="drivers"?"flex-1 min-h-0 px-6 py-3":"p-8 max-w-[1200px]"}><div key=${page} class=${"page"+(page=="drivers"?" h-full":"")}>${page=="overview"?h`<${Overview} role=${role} go=${setPage} setFid=${setFid}/>`:page=="drivers"?h`<${Drivers} go=${setPage}/>`:page=="risk"?h`<${Risk} role=${role} fid=${fid} setFid=${setFid} go=${setPage}/>`:page=="actions"?h`<${Actions} key=${role} role=${role} sel=${sel} setSel=${setSel} save=${save} say=${say}/>`:page=="evidence"?h`<${Evidence} go=${setPage}/>`:page=="saved"?h`<${Saved} saved=${saved} del=${del} open=${s=>{setSel(s.sel);setPage("actions")}} sel=${sel} warn=${warn}/>`:h`<${NewA} go=${setPage} sw=${props.sw}/>`}</div></main></div>
 ${msg&&h`<div class="pop fixed bottom-6 right-6 bg-slate-900 text-white text-sm px-4 py-2 rounded-md shadow">${msg}</div>`}</div>`}
