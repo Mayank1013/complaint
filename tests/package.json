@@ -1,0 +1,18 @@
+{
+  "name": "complaint-predictor-tests",
+  "version": "1.0.0",
+  "description": "Smoke tests (jsdom) for the Complaint Predictor demo",
+  "private": true,
+  "scripts": {
+    "test": "node smoke.js && node projection.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "htm": "^3.1.1",
+    "jsdom": "^31.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

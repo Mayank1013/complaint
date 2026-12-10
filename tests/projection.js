@@ -1,0 +1,33 @@
+const fs=require('fs');let src=fs.readFileSync(require('path').join(__dirname,'smoke.js'),'utf8');
+const head=src.slice(0,src.indexOf('(async()=>{'));
+eval(head+`
+(async()=>{await sleep(600);
+const log=(m,ok)=>console.log((ok?'PASS ':'FAIL ')+m);
+log('obs banner + switcher visible at start',txt().includes('ILLUSTRATIVE DATA')&&txt().includes('Existing product · Observed')&&txt().includes('New product · Projected'));
+click(byText('button','＋ New'));await sleep(300);
+log('upload page',txt().includes('Upload F&U'));
+click(byText('button','Use sample F&U'));await sleep(200);
+click(byText('button','Run analysis'));
+await sleep(6500);
+log('run complete',txt().includes('Projected complaint analysis'));
+click(byText('button','Open projected analysis'));await sleep(500);
+log('proj banner',txt().includes('PROJECTION ON ILLUSTRATIVE DATA')&&txt().includes('Guaranteed Income Plus')&&txt().includes('Projected'));
+log('proj overview',txt().includes('planned policies')&&txt().includes('Top projected finding')&&txt().includes('range'));
+console.log(txt().slice(txt().indexOf('Overview')+8,txt().indexOf('Overview')+700).replace(/\\s+/g,' '));
+click(byText('button','Drivers'));await sleep(400);
+log('proj drivers hero',txt().includes('projected to complain')&&txt().includes('Biggest driver'));
+console.log(txt().slice(txt().indexOf('Biggest driver'),txt().indexOf('Biggest driver')+420));
+click(byText('button','Customer profile'));await sleep(200);log('proj profile grid',txt().includes('All premiums'));
+click(byText('button','Product × channel'));await sleep(200);
+const cellBtn=$('button[title*="Direct / brokers"]').find(b=>b.title.includes('PPT 11–15'));click(cellBtn);await sleep(200);log('proj cell detail',txt().includes('range')&&txt().includes('Stronger together'));
+click(byText('button','3Check the mix'));await sleep(200);log('proj step3',txt().includes('Hold constant'));
+click(byText('button','4Where to start'));await sleep(200);log('proj step4',txt().includes('Test in the cascade'));
+click(byText('button','Evidence'));await sleep(300);
+log('proj evidence analogues',txt().includes('Existing products the projection learns from')&&txt().includes('Pooled across all products'));
+click(byText('button','Policy and cohort data'));await sleep(200);
+for(const t of ['Complaint records','NPS responses','Product documents','Customer journey']){click(byText('button',t));await sleep(150)}
+click(byText('button','Risk Analysis'));await sleep(300);log('proj risk',txt().includes('Projected'));
+click(byText('button','Actionables'));await sleep(300);log('proj actions',txt().includes('Projected complaint events'));
+click(byText('button','Sanchay Par Advantage'));await sleep(400);log('back to obs',txt().includes('Observed')&&txt().includes('ILLUSTRATIVE DATA'));
+log('switcher shows projection',txt().includes('Guaranteed Income Plus (draft)')&&txt().includes('New product · Projected'));click(byText('button','Guaranteed Income Plus'));await sleep(400);log('direct switch to projection',txt().includes('PROJECTION ON ILLUSTRATIVE DATA'));
+console.log(errs.length?'ERRORS:\\n'+errs.join('\\n'):'no runtime errors');process.exit(0)})();`);

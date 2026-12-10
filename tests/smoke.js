@@ -1,0 +1,38 @@
+const {JSDOM,VirtualConsole}=require('jsdom');const fs=require('fs'),path=require('path');
+let html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const map={'react.production.min.js':'react/umd/react.production.min.js','react-dom.production.min.js':'react-dom/umd/react-dom.production.min.js','htm.umd.js':'htm/dist/htm.umd.js'};
+const lib=k=>fs.readFileSync(path.join(__dirname,'node_modules',map[k]),'utf8');
+html=html.replace(/<script src="[^"]*react@18[^"]*react\.production\.min\.js"><\/script>/,()=>'<script>'+lib('react.production.min.js')+'</script>').replace(/<script src="[^"]*react-dom@18[^"]*"><\/script>/,()=>'<script>'+lib('react-dom.production.min.js')+'</script>').replace(/<script src="[^"]*htm[^"]*"><\/script>/,()=>'<script>'+lib('htm.umd.js')+'</script>').replace(/<script src="https:\/\/(cdn\.tailwindcss|cdnjs)[^"]*"><\/script>/g,'');
+
+const errs=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errs.push('jsdomError: '+(e.detail&&e.detail.stack||e.message).split('\n').slice(0,4).join(' | ')));vc.on('error',e=>errs.push('console.error: '+String(e).slice(0,300)));
+const dom=new JSDOM(html,{runScripts:'dangerously',virtualConsole:vc,pretendToBeVisual:true,url:'https://example.com/'});
+const w=dom.window;w.HTMLElement.prototype.scrollIntoView=function(){};w.claude={use:async()=>null};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const $=(sel)=>[...w.document.querySelectorAll(sel)];
+const click=(el)=>{if(!el)throw new Error('missing element');el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}))};
+const byText=(tag,t)=>$(tag).find(e=>e.textContent.trim().startsWith(t));
+const txt=()=>w.document.body.textContent;
+(async()=>{await sleep(800);
+ const log=(m,ok)=>console.log((ok?'PASS ':'FAIL ')+m);
+ log('app rendered',txt().includes('Complaint Predictor')&&txt().includes('ILLUSTRATIVE DATA'));
+ click(byText('button','Drivers'));await sleep(300);
+ log('drivers hero',txt().includes('Biggest driver')&&txt().includes('2.6×'));
+ log('step2 default shows hotspots + detail',txt().includes('Together vs alone')&&txt().includes('Why it may happen'));
+ click(byText('button','1One factor'));await sleep(200);log('step1 content',txt().includes('Premium term')&&txt().includes('Customer type'));
+ const pbar=$('button').find(b=>b.textContent.includes('11–15')&&b.textContent.includes('%')&&!b.textContent.includes('×')&&b.textContent.length<30);
+ click(pbar);await sleep(300);await sleep(500);{const t=txt();const i=t.indexOf('Start with');console.log(t.slice(Math.max(0,i-900),i));}console.log(txt().includes('Premium term'),txt().includes('Together vs alone'),txt().includes('11–15 yr plans sold'));log('clicking a bar jumps to step 2 with single detail',txt().includes('Where it concentrates'));
+ click(byText('button','3Check the mix'));await sleep(200);log('step3',txt().includes('Hold constant')&&txt().includes('Gap, 11–15'));
+ click(byText('button','Channel mix'));await sleep(200);log('step3 channel mix explanation',txt().includes('same channel mix')&&txt().includes('explained by mix'));
+ click(byText('button','Customer mix'));await sleep(200);log('step3 customer mix',txt().includes('same customer mix'));
+ click(byText('button','2Test combinations'));await sleep(200);
+ click(byText('button','Product × channel'));await sleep(200);log('xc heatmap',txt().includes('All channels')&&txt().includes('All terms'));
+ const cellBtn=$('button[title*="Direct / brokers"]').find(b=>b.title.includes('PPT 11–15'));click(cellBtn);await sleep(200);log('cell select detail',txt().includes('Stronger together'));
+ click(byText('button','Customer profile'));await sleep(200);log('profile grid',txt().includes('All premiums')&&txt().includes('32 profiles'));
+ const pc=$('button[title*="First-time · ₹1L–2.5L"]').find(b=>b.title.startsWith('31–45'));click(pc);await sleep(200);log('profile detail breakdown',txt().includes('By premium term')&&txt().includes('By channel'));
+ click(byText('button','Hotspots'));await sleep(150);click(byText('button','Customer profile'.slice(0,0)+'All'));
+  for(const n of ['Overview','Risk Analysis','Actionables','Evidence','Saved','＋ New']){const b=byText('button',n);if(!b){log('nav '+n,false);continue}click(b);await sleep(250);log('nav '+n+' renders',txt().length>500)}
+ click(byText('button','Risk Analysis'));await sleep(200);click(byText('button','Explore combinations'));await sleep(200);log('risk -> drivers link',txt().includes('Biggest driver'));
+ click(byText('button','Overview'));await sleep(200);log('overview combo insight',txt().includes("It's the combination, not one factor"));
+ click(byText('button','Evidence'));await sleep(200);click(byText('button','Policy and cohort data'));await sleep(100);click(byText('button','Customers'));await sleep(150);click(byText('button','Profile (32)'));await sleep(200);log('evidence profile cut',txt().includes('31–45 · First-time')&&txt().includes('reconciles'));
+ click(byText('button','＋ New'));await sleep(200);log('new analysis',txt().includes('Upload F&U'));
+ console.log(errs.length?'ERRORS:\n'+errs.join('\n'):'no runtime errors');process.exit(0)})();
