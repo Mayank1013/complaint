@@ -19,9 +19,8 @@ console.log(txt().slice(txt().indexOf('Overview')+8,txt().indexOf('Overview')+70
 click(byText('button','Drivers'));await sleep(400);
 log('proj drivers hero',txt().includes('projected to complain')&&txt().includes('Biggest driver'));
 console.log(txt().slice(txt().indexOf('Biggest driver'),txt().indexOf('Biggest driver')+420));
-click(byText('button','Customer profile'));await sleep(200);log('proj profile grid',txt().includes('All premiums'));
-click(byText('button','Product × channel'));await sleep(200);
-const cellBtn=$('button[title*="Direct / brokers"]').find(b=>b.title.includes('PPT 11–15'));click(cellBtn);await sleep(200);log('proj cell detail',txt().includes('range')&&txt().includes('Stronger together'));
+click(byText('button','Heatmap'));await sleep(200);log('proj heatmap',txt().includes('Rows')&&txt().includes('projected'));
+click($('button[title*="60+ × North"]')[0]);await sleep(250);log('proj cell detail',txt().includes('range')&&txt().includes('projected'));
 click(byText('button','3Check the mix'));await sleep(200);log('proj step3',txt().includes('Hold constant'));
 click(byText('button','4Where to start'));await sleep(200);log('proj step4',txt().includes('Test in the cascade'));
 click(byText('button','Evidence'));await sleep(300);
