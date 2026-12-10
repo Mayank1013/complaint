@@ -3,7 +3,7 @@ const head=src.slice(0,src.indexOf('(async()=>{'));
 eval(head+`
 (async()=>{await sleep(4500);
 const log=(m,ok)=>console.log((ok?'PASS ':'FAIL ')+m);
-log('obs banner + switcher visible at start',txt().includes('ILLUSTRATIVE DATA')&&txt().includes('Existing product · Observed')&&txt().includes('New product · Projected'));
+log('obs banner + switcher visible at start',txt().includes('ILLUSTRATIVE DATA')&&txt().includes('Existing · Observed')&&txt().includes('Draft · Projected'));
 click(byText('button','＋ New'));await sleep(300);
 log('upload page',txt().includes('Upload F&U'));
 click(byText('button','Use sample F&U'));await sleep(200);
@@ -31,5 +31,5 @@ click(byText('button','Risk Analysis'));await sleep(300);log('proj risk',txt().i
 click(byText('button','Actionables'));await sleep(300);log('proj actions',txt().includes('Projected complaint events'));
 click(byText('button','Sanchay Par Advantage'));await sleep(400);log('theme class off in obs',!w.document.documentElement.classList.contains('proj'));
 log('back to obs',txt().includes('Observed')&&txt().includes('ILLUSTRATIVE DATA'));
-log('switcher shows projection',txt().includes('Guaranteed Income Plus (draft)')&&txt().includes('New product · Projected'));click(byText('button','Guaranteed Income Plus'));await sleep(400);log('direct switch to projection',txt().includes('PROJECTION ON ILLUSTRATIVE DATA'));
+log('switcher shows projection',txt().includes('Guaranteed Income Plus')&&txt().includes('Draft · Projected'));click(byText('button','Guaranteed Income Plus'));await sleep(400);log('direct switch to projection',txt().includes('PROJECTION ON ILLUSTRATIVE DATA'));
 console.log(errs.length?'ERRORS:\\n'+errs.join('\\n'):'no runtime errors');process.exit(0)})();`);
