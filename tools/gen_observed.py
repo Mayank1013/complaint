@@ -45,7 +45,7 @@ def rnd(F,margins,lo,hi,seed=1,iters=400000):
     assert e==0,("rounding failed",e)
     return X
 AGE=["18–30","31–45","46–60","60+"];BUY=["First-time","Existing"];INC=["≤₹50k","₹50k–1L","₹1L–2.5L",">₹2.5L"]
-PPT=["5–7","8–10","11–15"];CH=["Agency","Bancassurance","Online","Direct / brokers"]
+PPT=["11–15","8–10","5–7"];CH=["Agency","Bancassurance","Online","Direct / brokers"]
 nAge=[8000,24000,14000,4000];kAge=[160,600,400,90]
 nBuy=[21000,29000];kBuy=[630,620]
 nInc=[14000,18000,12000,6000];kInc=[300,450,340,160]

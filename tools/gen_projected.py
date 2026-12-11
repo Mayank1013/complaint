@@ -50,7 +50,7 @@ def rnd1(F,margins,lo,hi,seed=1,iters=400000):
     assert e==0,("rounding failed",e)
     return X
 AGE=["18–30","31–45","46–60","60+"];BUY=["First-time","Existing"];INC=["≤₹50k","₹50k–1L","₹1L–2.5L",">₹2.5L"]
-PPT=["5–7","8–10","11–15"];CH=["Agency","Bancassurance","Online","Direct / brokers"]
+PPT=["11–15","8–10","5–7"];CH=["Agency","Bancassurance","Online","Direct / brokers"]
 import math
 def lr(v,tot):
     v=np.array(v,float);v=v*tot/v.sum();f=np.floor(v).astype(int);rem=int(tot-f.sum())

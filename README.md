@@ -6,8 +6,8 @@ Interactive single-page demo that shows how complaints for a **new product** cou
 
 ## What it shows
 
-- **Observed mode** – Sanchay Par Advantage (existing product): overview, Drivers (one factor at a time → segments with levers → mix check → where to start), risk analysis, five-function mitigation cascade, evidence cuts.
-- **Projected mode** – upload an F&U draft (simulated) in **＋ New Analysis**, and the same pages run on a projection for *Guaranteed Income Plus (draft)*. Rates carry ranges, and Evidence gains a **Portfolio analogues** tab (six existing products pooled).
+- **Observed mode** – Sanchay Par Advantage (existing product): overview, a one-screen CEO overview (the headline driver, other single drivers, how they compound), Drivers (**One factor at a time** across Customer, Affordability, Product and Sales; **Combine factors** with the top 3 combinations and a build-your-own chip builder), risk analysis, five-function mitigation cascade, and Evidence by driver (which data was used for each conclusion, plus source data).
+- **Projected mode** – upload an F&U draft (simulated) in **＋ New Analysis**, and the same pages run on a projection for *Guaranteed Income Plus (draft)*. Rates carry ranges. Projected numbers appear in Overview, Drivers and Risk only; Evidence always shows the existing-product data behind them, including the six pooled products under **Source data**.
 - The sidebar switcher moves between the two at any time.
 - Exports (PDF / Excel / CSV) download from the browser.
 
@@ -42,11 +42,13 @@ Every table is built so margins reconcile (policies and complaints sum across al
 
 ## How Drivers finds segments
 
-The cube above fixes the totals. On load, the app turns it into about 50,000 synthetic policy records (seeded, so the same every time) and gives each one more attributes, drawn from its cell: city tier, language, premium size, premium as a share of income, the age the premium ends, payment mode, sale timing (quarter-end or not), welcome call, early query and app registration. That makes 16 attributes in five groups: Customer, Affordability, Product, Sales and Service. Complaints are placed inside each cell, so every total still reconciles exactly. The extra attributes carry designed effects (for example, no welcome call for first-time buyers, cash payers aged 50+, quarter-end bancassurance sales). They are illustrative, not findings.
+The cube above fixes the totals. On load, the app turns it into about 50,000 synthetic policy records (seeded, so the same every time) and gives each one more attributes, drawn from its cell: city tier, language, premium size, premium as a share of income, the age the premium ends, payment mode, sale timing (quarter-end or not), welcome call, early query and app registration. That makes 16 attributes in five groups: Customer, Affordability, Product, Sales and Service. Service attributes (welcome call, payment mode handling, app registration, early query) are not used for discovery or the one-factor view; they only appear as levers. Complaints are placed inside each cell, so every total still reconciles exactly. The extra attributes carry designed effects (for example, no welcome call for first-time buyers, cash payers aged 50+, quarter-end bancassurance sales). They are illustrative, not findings.
 
-Discovery tests every 1–3 attribute cohort (about 25,000 combinations with at least 300 policies). A combination is flagged when it runs at least 25% above average, at least 15% above what its factors predict alone, has a lower confidence bound above average, and each factor adds at least 12% over its parent. Attributes that are functions of each other (for example premium-to-income and income) are never tested together. Early query is treated as a signal, not a cohort. A cohort is called Hidden when no single factor looks high on its own. A low-risk list shows groups that complain far less than average. Near-duplicates are dropped (overlap of 60% or more) and each factor value and persona is capped, so the list stays varied.
+Discovery tests every 1–3 attribute cohort (about 25,000 combinations with at least 300 policies). A combination is flagged when it runs at least 25% above average, at least 15% above what its factors predict alone, has a lower confidence bound above average, and each factor adds at least 12% over its parent. Attributes that are functions of each other (for example premium-to-income and income) are never tested together. Early query is treated as a signal, not a cohort. The Drivers page shows only the top three combinations. Near-duplicates are dropped (overlap of 60% or more) and each factor value and persona is capped, so the list stays varied.
 
 For every cohort the app also finds levers: attributes the business can change (premium term, language, channel, sale timing, payment mode, welcome call, app registration). For each lever it takes the best option inside the cohort and counts the complaints that would not have happened if the other options matched it. That is an association, not proof of cause, and the app says so.
+
+Demo data note: shorter premium-paying terms (5–7 yr, 3.3%) complain more than longer ones (11–15 yr, 1.5%).
 
 Test packs: `npm test` in `tests/` renders the app in jsdom in both modes.
 

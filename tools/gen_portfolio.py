@@ -8,7 +8,7 @@ def lr(v,tot,cap=None):
 NP=np.array(J['NP']);KP=np.array(J['KP']);TOT=int(NP.sum());K2=int(KP.sum())
 PPN=np.array(J['PPN']);PPK=np.array(J['PPK']);XN=np.array(J['XN']);XK=np.array(J['XK']);PCN=np.array(J['PCN']);PCK=np.array(J['PCK'])
 AGE=["Age 18–30","Age 31–45","Age 46–60","Age 60+"];INCL=["Premium up to ₹50k","₹50k–1L","₹1L–2.5L","Above ₹2.5L"]
-PPTL=["PPT 5–7 years","PPT 8–10 years","PPT 11–15 years"];CHL=["Agency","Bancassurance","Online","Direct / brokers"]
+PPTL=["PPT 11–15 years","PPT 8–10 years","PPT 5–7 years"];CHL=["Agency","Bancassurance","Online","Direct / brokers"]
 nP=PPN.sum(0);kP=PPK.sum(0);nC=PCN.sum(0);kC=PCK.sum(0)
 age_n=[0]*4;age_k=[0]*4;inc_n=[0]*4;inc_k=[0]*4;b_n=[0,0];b_k=[0,0]
 for k in range(32):
